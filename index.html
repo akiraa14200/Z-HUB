@@ -2028,26 +2028,14 @@ function getAssetsForPage(k){var q=searchTerms[k].toLowerCase();var base;if(k===
 function buildFilters(){['alight','capcut','tutorials','assets'].forEach(function(page){var assets=page==='assets'? allAssets.filter(function(a){var t=a.type.toLowerCase();return !PAGE_TYPE_MAP.alight.includes(t)&&!PAGE_TYPE_MAP.capcut.includes(t)&&!PAGE_TYPE_MAP.tutorials.includes(t);}): allAssets.filter(function(a){return PAGE_TYPE_MAP[page].includes(a.type.toLowerCase())});var cats=Array.from(new Set(assets.map(function(a){return a.category}).filter(Boolean)));var c=document.getElementById(page+'Filters');if(!c) return;var h='<button class="filter-tab '+(filters[page]==='all'?'active':'')+'" onclick="setFilter(\''+page+'\',\'all\')">All</button>';cats.forEach(function(cat){h+='<button class="filter-tab '+(filters[page]===cat?'active':'')+'" onclick="setFilter(\''+page+'\',\''+cat.replace(/'/g,"\\'")+'\')">'+cat+'</button>';});c.innerHTML=h;});}
 function renderRandomHome(){ playSound('shuffle'); var grid=document.getElementById('randomHomeGrid');if(!grid||allAssets.length===0) return;var shuffled=allAssets.slice().sort(function(){return 0.5-Math.random()});var picks=shuffled.slice(0,5);var html='';for(var i=0;i<picks.length;i++){var item=picks[i];var ytIdForCard=getYoutubeId(item.videoUrl||''); var thumb=getThumbnail(item);var thumbHtml=thumb? '<img src="'+thumb+'" alt="'+item.name+'" loading="lazy" data-ytid="'+(ytIdForCard||'')+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:36px;">'+item.icon+'</div><div class="asset-card-thumb-overlay"><div class="asset-card-play">▶</div></div>' : item.icon;html+='<div class="asset-card glass" onclick="openModal('+item.id+')"><div class="asset-card-thumb">'+thumbHtml+'</div><div class="asset-card-body"><span class="asset-card-category">'+item.type+' • '+item.category+'</span><div class="asset-card-title">'+item.name+'</div><p class="asset-card-desc">'+(item.desc||'No description')+'</p><div class="asset-card-footer"><span style="opacity:0.6">Watch & Download</span></div></div></div>';}grid.innerHTML=html;}
 function renderGrid(gid,eid,items){
-  var grid=document.getElementById(gid);
-  var empty=document.getElementById(eid);
-  if(!grid) return;
-  if(items.length===0){grid.style.display='none';if(empty) empty.style.display='block';return;}
-  if(empty) empty.style.display='none';
-  grid.style.display='grid';
-  var html='';
-  for(var i=0;i<items.length;i++){
-    var item=items[i];
-    var ytIdForCard=getYoutubeId(item.videoUrl||'');
-    var thumb=getThumbnail(item);
-    var thumbHtml=thumb
-      ? '<img src="'+thumb+'" alt="'+item.name+'" loading="lazy" data-ytid="'+(ytIdForCard||'')+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:36px;">'+item.icon+'</div><div class="asset-card-thumb-overlay"><div class="asset-card-play">▶</div></div>'
-      : item.icon;
-    var footerContent=item.isFree
-      ? (item.downloadUrl ? '<a href="'+item.downloadUrl+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="padding:6px 14px;border-radius:9999px;background:#fff;color:#000;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px">⬇️ Download</a>' : '<span style="opacity:0.6">No download link</span>')
-      : '<span style="opacity:0.6;font-size:12px">Preview only</span>';
-    html+='<div class="asset-card glass" onclick="openModal('+item.id+')"><div class="asset-card-thumb">'+thumbHtml+'</div><div class="asset-card-body"><span class="asset-card-category">'+item.type+' • '+item.category+'</span><div class="asset-card-title">'+item.name+'</div><p class="asset-card-desc">'+(item.desc||'No description')+'</p><div class="asset-card-footer" style="display:flex;justify-content:space-between;align-items:center">'+footerContent+'</div></div></div>';
-  }
-  grid.innerHTML=html;
+ var grid=document.getElementById(gid),empty=document.getElementById(eid);if(!grid)return;
+ if(items.length===0){grid.style.display='none';if(empty)empty.style.display='block';return;}
+ if(empty)empty.style.display='none';grid.style.display='grid';var html='';
+ for(var i=0;i<items.length;i++){var item=items[i],ytIdForCard=getYoutubeId(item.videoUrl||''),thumb=getThumbnail(item);
+ var thumbHtml=thumb?'<img src="'+thumb+'" alt="'+item.name+'" loading="lazy" data-ytid="'+(ytIdForCard||'')+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:36px;">'+item.icon+'</div><div class="asset-card-thumb-overlay"><div class="asset-card-play">▶</div></div>':item.icon;
+ var action=item.isFree?(item.downloadUrl?'<a class="buy-btn" href="'+item.downloadUrl+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">⬇️ Download</a>':'<span style="opacity:.6">No download link</span>'):'<span style="opacity:.6;font-size:12px">Preview only</span>';
+ html+='<div class="asset-card glass" onclick="openModal('+item.id+')"><div class="asset-card-thumb">'+thumbHtml+'</div><div class="asset-card-body"><span class="asset-card-category">'+item.type+' • '+item.category+'</span><div class="asset-card-title">'+item.name+'</div><p class="asset-card-desc">'+(item.desc||'No description')+'</p><div class="asset-card-footer" style="display:flex;justify-content:space-between;align-items:center">'+action+'</div></div></div>';}
+ grid.innerHTML=html;
 }
 function renderAll(){renderGrid('alightGrid','alightEmpty',getAssetsForPage('alight'));renderGrid('capcutGrid','capcutEmpty',getAssetsForPage('capcut'));renderGrid('tutorialsGrid','tutorialsEmpty',getAssetsForPage('tutorials'));renderGrid('assetsGrid','assetsEmpty',getAssetsForPage('assets'));}
 function filterAndRender(k){var i=document.getElementById(k+'Search');searchTerms[k]=i?i.value:'';renderAll();}
@@ -2055,24 +2043,12 @@ function setFilter(k,c){ playSound('click'); filters[k]=c;buildFilters();renderA
 function refreshData(){ playSound('click'); fetchLiveAPI();}
 function updateCounts(){var a=allAssets.filter(function(x){return PAGE_TYPE_MAP.alight.includes(x.type.toLowerCase())}).length;var b=allAssets.filter(function(x){return PAGE_TYPE_MAP.capcut.includes(x.type.toLowerCase())}).length;var c=allAssets.filter(function(x){return PAGE_TYPE_MAP.tutorials.includes(x.type.toLowerCase())}).length;var el1=document.getElementById('count-alight');if(el1) el1.textContent=a+' Presets';var el2=document.getElementById('count-capcut');if(el2) el2.textContent=b+' Templates';var el3=document.getElementById('count-tutorials');if(el3) el3.textContent=c+' Guides';var el4=document.getElementById('count-assets');if(el4) el4.textContent=(allAssets.length-a-b-c)+' Resources';var s1=document.getElementById('statTotalAssets');if(s1) s1.textContent=allAssets.length;var s2=document.getElementById('statTotalAssets2');if(s2) s2.textContent=allAssets.filter(function(x){return x.ytId}).length;}
 function openModal(id){
-  playSound('open');
-  var item=allAssets.find(function(a){return a.id==id});
-  if(!item) return;
-  var embed='';
-  if(item.videoUrl){
-    var embedUrl=getEmbedUrl(item.videoUrl);
-    embed='<iframe src="'+embedUrl+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
-    if(item.videoUrl.includes('instagram.com') || item.videoUrl.includes('tiktok.com') || item.videoUrl.includes('pinterest.com') || item.videoUrl.includes('pin.it')){
-      embed+='<div style="text-align:center;padding:10px;"><a href="'+item.videoUrl+'" target="_blank" rel="noopener" style="color:#fff;background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:9999px;font-size:12px;text-decoration:none;">📱 Open in App if not loading</a></div>';
-    }
-  }
-  var dl=item.isFree
-    ? (item.downloadUrl ? '<a class="modal-download-btn" href="'+item.downloadUrl+'" target="_blank" rel="noopener">Download Now</a>' : '<button class="modal-download-btn" disabled>No Link</button>')
-    : '<button class="modal-download-btn" disabled>Preview only</button>';
-  document.getElementById('modalVideoInner').innerHTML=embed;
-  document.getElementById('modalBody').innerHTML='<h3 class="modal-title">'+item.icon+' '+item.name+'</h3><p class="modal-category">'+item.type+'</p><p class="modal-desc">'+(item.desc||'')+'</p><div class="modal-actions">'+dl+'<button class="modal-secondary-btn" onclick="closeModal()">Close</button></div>';
-  modalOverlay.classList.add('active');
-  document.body.style.overflow='hidden';
+ playSound('open');var item=allAssets.find(function(a){return a.id==id});if(!item)return;var embed='';
+ if(item.videoUrl){var embedUrl=getEmbedUrl(item.videoUrl);embed='<iframe src="'+embedUrl+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+ if(item.videoUrl.includes('instagram.com')||item.videoUrl.includes('tiktok.com')||item.videoUrl.includes('pinterest.com')||item.videoUrl.includes('pin.it'))embed+='<div style="text-align:center;padding:10px"><a href="'+item.videoUrl+'" target="_blank" rel="noopener" style="color:#fff;background:rgba(255,255,255,.15);padding:8px 16px;border-radius:9999px;font-size:12px;text-decoration:none">📱 Open in App if not loading</a></div>';}
+ var dl=item.isFree?(item.downloadUrl?'<a class="modal-download-btn" href="'+item.downloadUrl+'" target="_blank" rel="noopener">Download Now</a>':'<button class="modal-download-btn" disabled>No Link</button>'):'<button class="modal-download-btn" disabled>Preview only</button>';
+ document.getElementById('modalVideoInner').innerHTML=embed;document.getElementById('modalBody').innerHTML='<h3 class="modal-title">'+item.icon+' '+item.name+'</h3><p class="modal-category">'+item.type+'</p><p class="modal-desc">'+(item.desc||'')+'</p><div class="modal-actions">'+dl+'<button class="modal-secondary-btn" onclick="closeModal()">Close</button></div>';
+ modalOverlay.classList.add('active');document.body.style.overflow='hidden';
 }
 function closeModal(){ playSound('close'); modalOverlay.classList.remove('active');document.body.style.overflow='';setTimeout(function(){document.getElementById('modalVideoInner').innerHTML=''},300);}
 function showToast(icon,msg){ if(icon==='✅') playSound('success'); else if(icon!=='❌') playSound('click'); var t=document.createElement('div');t.className='toast';t.innerHTML='<span>'+icon+'</span> '+msg;toastContainer.appendChild(t);requestAnimationFrame(function(){t.classList.add('show')});setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove()},300)},3000);}
