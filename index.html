@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 /* ── MARQUEE STYLES (paste this at the bottom of your CSS) ── */
 .marquee-container {
@@ -65,25 +63,12 @@
   .marquee-item { font-size: 0.7rem; padding: 0 16px; gap: 16px; }
   .marquee-item::after { margin-left: 16px; }
 }
-.auth-container{display:flex;align-items:center;gap:10px}
-  .auth-btn{padding:8px 16px;border-radius:9999px;background:#fff;color:#000;font-size:13px;font-weight:700;border:none;cursor:pointer}
-.auth-user{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:9999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);cursor:pointer}
-.auth-avatar{width:28px;height:28px;border-radius:50%}
-.auth-email{font-size:12px;color:#b0b0b0;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.auth-dropdown{position:absolute;top:50px;right:0;background:rgba(20,20,20,0.95);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:12px;min-width:220px;z-index:6000;display:none}
-.auth-dropdown.open{display:block}
-.asset-card .buy-btn{padding:6px 14px;border-radius:9999px;background:#fff;color:#000;font-size:12px;font-weight:700;border:none;cursor:pointer}
-.asset-card .buy-btn.paid-buy{background:linear-gradient(135deg,#FFD700,#FFA500)}
-.modal-buy-btn{padding:14px 28px;border-radius:9999px;font-weight:700;color:#000;background:linear-gradient(135deg,#FFD700,#FFA500);border:none;cursor:pointer}
-.modal-download-locked{opacity:0.4;pointer-events:none}
 .modal-video iframe{width:100%;height:100%;min-height:400px;border:none;background:#000} .modal-video .insta-fallback{padding:20px;text-align:center} </style>
 <script>
 // CONFIG - FIXED UNLIMITED APIS (NO LIMIT)
 // Old SheetDB was over limit, replaced with OpenSheet
 // Sheet ID: 1vPkQAEzXyhBbAK_VejrC8Y4wwiAMap-YJX5CEZE1H4s
-const PURCHASE_LOG_API = 'https://opensheet.elk.sh/1vPkQAEzXyhBbAK_VejrC8Y4wwiAMap-YJX5CEZE1H4s/Pay';
-const GOOGLE_CLIENT_ID = '683145675001-rqnak0vmpg3jn5o0kifgl6ttla6kdgaa.apps.googleusercontent.com';
-const RAZORPAY_KEY_ID = 'REPLACE_WITH_YOUR_RAZORPAY_KEY';
+
 </script>
 
 <title>Z-HUB — Premium Assets & Templates</title>
@@ -255,15 +240,7 @@ body.loaded .main-container, body.loaded .navbar{opacity:1;transform:translateY(
 @media(max-width:768px){.nav-links,.nav-cta{display:none}.mobile-menu-btn{display:flex}.asset-grid{grid-template-columns:1fr 1fr}.about-section{padding:28px 20px;}.modal-overlay{padding-top:70px}.modal-close-outside{top:-56px;right:8px}}
 @media(max-width:480px){.asset-grid{grid-template-columns:1fr}}
 
-.asset-card.paid-locked{border-color:rgba(255,59,48,0.25) !important}
-.asset-card.paid-locked .asset-card-thumb{filter:blur(1px) brightness(0.6)}
-.asset-card .buy-btn{padding:6px 14px;border-radius:9999px;background:#fff;color:#000;font-size:12px;font-weight:700;text-decoration:none;transition:all .25s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.asset-card .buy-btn.paid-buy{background:linear-gradient(135deg,#FFD700,#FFA500);color:#000}
-.asset-card .buy-btn:hover{transform:scale(1.08)}
 .modal-locked-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5;border-radius:16px;padding:24px;text-align:center}
-.modal-buy-btn{padding:14px 28px;border-radius:9999px;font-size:15px;font-weight:700;color:#000;background:linear-gradient(135deg,#FFD700,#FFA500);border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s}
-.modal-buy-btn:hover{transform:scale(1.04)}
-.modal-download-locked{opacity:0.3;pointer-events:none;filter:blur(2px)}
 
 .modal-video iframe{width:100%;height:100%;min-height:400px;border:none;background:#000} .modal-video .insta-fallback{padding:20px;text-align:center} </style>
 
@@ -1691,7 +1668,7 @@ console.log('✅ Thumbnail fix loaded: YT Shorts + Instagram');
 </div>
 
 <div class="bg-effects"><div class="moving-light l1"></div><div class="moving-light l2"></div><div class="moving-light l3"></div><div class="moving-light l4"></div><div class="bg-grid"></div></div>
-<nav class="navbar"><div class="navbar-brand" onclick="navigateTo('home')"><div class="brand-icon">Z</div><span class="brand-text">Z-HUB</span></div><div class="nav-links"><button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button><button class="nav-link" data-page="alight" onclick="navigateTo('alight')">Alight Motion</button><button class="nav-link" data-page="capcut" onclick="navigateTo('capcut')">CapCut</button><button class="nav-link" data-page="tutorials" onclick="navigateTo('tutorials')">Tutorials</button><button class="nav-link" data-page="assets" onclick="navigateTo('assets')">Assets</button><button class="nav-link" data-page="about" onclick="navigateTo('about')">About</button></div><div style="display:flex;align-items:center;gap:12px"><div class="auth-container" id="authContainer"><button class="auth-btn" id="loginBtn" onclick="triggerGoogleLogin()">Login with Gmail</button><div id="userInfo" style="display:none;position:relative"><div class="auth-user" onclick="toggleUserDropdown()"><img id="userAvatar" class="auth-avatar" src=""><span id="userEmail" class="auth-email"></span> ▼</div><div id="userDropdown" class="auth-dropdown"><div id="dropdownName" style="font-weight:700;color:#fff"></div><div id="dropdownEmail" style="font-size:11px;color:#888"></div><div class="auth-dropdown-item" onclick="showMyPurchases()">🛒 My Purchases <span id="purchaseCount">0</span></div><div class="auth-dropdown-item" onclick="logoutGoogle()" style="color:#ff4444">🚪 Logout</div></div></div></div></div><button class="mobile-menu-btn" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button></nav>
+<nav class="navbar"><div class="navbar-brand" onclick="navigateTo('home')"><div class="brand-icon">Z</div><span class="brand-text">Z-HUB</span></div><div class="nav-links"><button class="nav-link active" data-page="home" onclick="navigateTo('home')">Home</button><button class="nav-link" data-page="alight" onclick="navigateTo('alight')">Alight Motion</button><button class="nav-link" data-page="capcut" onclick="navigateTo('capcut')">CapCut</button><button class="nav-link" data-page="tutorials" onclick="navigateTo('tutorials')">Tutorials</button><button class="nav-link" data-page="assets" onclick="navigateTo('assets')">Assets</button><button class="nav-link" data-page="about" onclick="navigateTo('about')">About</button></div><button class="mobile-menu-btn" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button></nav>
 <div class="mobile-drawer" id="mobileDrawer"><button class="nav-link active" data-page="home" onclick="navigateTo('home');toggleMobileMenu();">Home</button><button class="nav-link" data-page="alight" onclick="navigateTo('alight');toggleMobileMenu();">Alight Motion</button><button class="nav-link" data-page="capcut" onclick="navigateTo('capcut');toggleMobileMenu();">CapCut</button><button class="nav-link" data-page="tutorials" onclick="navigateTo('tutorials');toggleMobileMenu();">Tutorials</button><button class="nav-link" data-page="assets" onclick="navigateTo('assets');toggleMobileMenu();">Assets</button><button class="nav-link" data-page="about" onclick="navigateTo('about');toggleMobileMenu();">About</button></div>
 <main class="main-container">
 <section class="page active" id="page-home">
@@ -1790,62 +1767,6 @@ console.log('✅ Thumbnail fix loaded: YT Shorts + Instagram');
 })();
 const API_URL='https://opensheet.elk.sh/1vPkQAEzXyhBbAK_VejrC8Y4wwiAMap-YJX5CEZE1H4s/Asset';
 
-function getStoredUser(){ try{ return JSON.parse(localStorage.getItem('zhub_user')||'null'); }catch(e){ return null; } }
-function saveUser(u){ localStorage.setItem('zhub_user', JSON.stringify(u)); updateAuthUI(); }
-function getVisitorId(){ var id=localStorage.getItem('zhub_visitor_id'); if(!id){ id='v_'+Math.random().toString(36).substr(2,9)+'_'+Date.now(); localStorage.setItem('zhub_visitor_id', id); } return id; }
-function updateAuthUI(){ var user=getStoredUser(); var loginBtn=document.getElementById('loginBtn'); var userInfo=document.getElementById('userInfo'); if(user && user.email){ if(loginBtn) loginBtn.style.display='none'; if(userInfo) userInfo.style.display='block'; document.getElementById('userAvatar').src=user.picture||''; document.getElementById('userEmail').textContent=user.email; document.getElementById('dropdownName').textContent=user.name||'User'; document.getElementById('dropdownEmail').textContent=user.email; loadUserPurchases(user.email); } else { if(loginBtn) loginBtn.style.display='flex'; if(userInfo) userInfo.style.display='none'; } }
-function initGoogleAuth(){ if(window.google && google.accounts && google.accounts.id){ google.accounts.id.initialize({client_id: GOOGLE_CLIENT_ID, callback: handleGoogleLogin}); } }
-function handleGoogleLogin(r){ try{ var p=JSON.parse(atob(r.credential.split('.')[1])); var user={email:p.email.toLowerCase(), name:p.name, picture:p.picture, id:p.sub, loginTime:new Date().toISOString()}; saveUser(user); showToast('✅','Logged in as '+user.email); setTimeout(()=>loadUserPurchases(user.email),500); }catch(e){ showToast('❌','Login failed'); } }
-function triggerGoogleLogin(){ if(window.google && google.accounts && google.accounts.id){ google.accounts.id.prompt(); } else { showToast('⚠️','Google loading...'); } }
-function toggleUserDropdown(){ document.getElementById('userDropdown').classList.toggle('open'); }
-function logoutGoogle(){ localStorage.removeItem('zhub_user'); document.getElementById('userDropdown').classList.remove('open'); updateAuthUI(); renderAll(); showToast('👋','Logged out'); }
-function showMyPurchases(){ var user=getStoredUser(); if(!user){ triggerGoogleLogin(); return; } var purchased=getPurchased(); alert('My Purchases: '+Object.keys(purchased).length+'\nEmail: '+user.email); }
-document.addEventListener('click', function(e){ var dd=document.getElementById('userDropdown'); var ui=document.getElementById('userInfo'); if(dd && ui && !ui.contains(e.target)){ dd.classList.remove('open'); } });
-function getPurchased(){ var user=getStoredUser(); var key=user&&user.email ? 'zhub_purchased_'+user.email : 'zhub_purchased'; try{ return JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){ return {}; } }
-function isPurchased(id){ return !!getPurchased()[id]; }
-function markPurchased(id, paymentId){ var user=getStoredUser(); var email=user?user.email:'guest_'+getVisitorId()+'@guest.local'; var key=user&&user.email ? 'zhub_purchased_'+user.email : 'zhub_purchased'; var p={}; try{ p=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){} p[id]={time:Date.now(), email:email, paymentId:paymentId||'manual'}; localStorage.setItem(key, JSON.stringify(p)); logPurchaseToOwner(id, paymentId); updatePurchaseCount(); }
-function updatePurchaseCount(){ var el=document.getElementById('purchaseCount'); if(el) el.textContent=Object.keys(getPurchased()).length; }
-function loadUserPurchases(email){ if(!email || !PURCHASE_LOG_API){ updatePurchaseCount(); renderAll(); return; } fetch(PURCHASE_LOG_API + '/search?email='+encodeURIComponent(email)).then(r=>r.json()).then(data=>{ if(Array.isArray(data) && data.length>0){ var key='zhub_purchased_'+email; var p={}; try{ p=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){} data.forEach(row=>{ var aid=row.assetId||row.asset_id; if(aid){ p[aid]={time:Date.now(), fromCloud:true}; } }); localStorage.setItem(key, JSON.stringify(p)); updatePurchaseCount(); renderAll(); showToast('✅','Restored '+data.length+' purchases'); } else { updatePurchaseCount(); renderAll(); } }).catch(()=>{ updatePurchaseCount(); renderAll(); }); }
-function logPurchaseToOwner(assetId, paymentId){ var item=allAssets.find(a=>a.id==assetId); if(!item) return; var user=getStoredUser(); var log={ email: user?user.email:'guest_'+getVisitorId()+'@guest.local', name: user?user.name:'Guest', visitorId:getVisitorId(), assetId:assetId, assetName:item.name, price:item.price, paymentId:paymentId||'manual', timestamp:new Date().toISOString(), date:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}), status:'paid' }; if(PURCHASE_LOG_API){ fetch(PURCHASE_LOG_API, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({data:log})}).then(r=>r.json()).then(d=>console.log('Logged',d)).catch(e=>console.log(e)); } }
-function verifyAndUnlock(id){ var item=allAssets.find(a=>a.id==id); if(!item) return; var ref=prompt('Enter Transaction ID after paying ₹'+(item.price||'')+' for '+item.name); if(ref && ref.trim().length>=2){ markPurchased(id, ref.trim()); showToast('✅','Unlocked!'); openModal(id); renderAll(); } }
-function handleBuyClick(id, e){ if(e) e.stopPropagation(); var item=allAssets.find(a=>a.id==id); if(!item) return; if(!RAZORPAY_KEY_ID.includes('REPLACE_WITH') && window.Razorpay){ var user=getStoredUser(); var options={ key:RAZORPAY_KEY_ID, amount:(parseInt(item.price)||100)*100, currency:'INR', name:'Z-HUB', description:item.name, handler:function(res){ markPurchased(id, res.razorpay_payment_id); showToast('✅','Payment success'); openModal(id); renderAll(); }, prefill:{name:user?user.name:'', email:user?user.email:''}, theme:{color:'#FFD700'} }; new Razorpay(options).open(); return; } window.open(item.buyUrl, '_blank'); setTimeout(()=>{ if(confirm('Paid? OK to verify')){ verifyAndUnlock(id); } },1000); }
-setTimeout(()=>{ updateAuthUI(); initGoogleAuth(); },900);
-
-
-// --- PURCHASE SYSTEM (Full Proof) ---
-function getPurchased(){ try{ return JSON.parse(localStorage.getItem('zhub_purchased')||'{}'); }catch(e){ return {}; } }
-function isPurchased(id){ var p=getPurchased(); return !!p[id]; }
-function markPurchased(id){ var p=getPurchased(); p[id]=Date.now(); localStorage.setItem('zhub_purchased', JSON.stringify(p)); }
-function clearPurchases(){ localStorage.removeItem('zhub_purchased'); }
-
-function verifyAndUnlock(id){
-  var item = allAssets.find(a=>a.id==id);
-  if(!item) return;
-  // In real integration, you would verify UPI ref / Razorpay order id with backend
-  // For now, we show verification UI
-  var ref = prompt('After payment, enter Transaction ID / UPI Ref (or type YES to unlock for testing):');
-  if(!ref) return;
-  if(ref.trim().length>=2){
-    markPurchased(id);
-    showToast('✅','Payment verified! Download unlocked');
-    playSound('success');
-    openModal(id);
-    renderAll();
-  }
-}
-
-function handleBuyClick(id, e){
-  if(e){ e.stopPropagation(); }
-  var item = allAssets.find(a=>a.id==id);
-  if(!item || !item.buyUrl) return;
-  playSound('click');
-  window.open(item.buyUrl, '_blank');
-  setTimeout(()=>{
-    if(confirm('After completing payment, click OK to verify and unlock download.\n\nHave you paid ₹'+(item.price||'??')+' for '+item.name+'?')){
-      verifyAndUnlock(id);
-    }
-  }, 1200);
-}
 
 let allAssets=[],isLoading=false,currentPage='home';
 const filters={alight:'all',capcut:'all',tutorials:'all',assets:'all'};
@@ -2102,25 +2023,57 @@ function getEmbedUrl(url){
   return url;
 }
 function getThumbnail(item){if(!item) return null;if(item.thumbnail && item.thumbnail.trim() && item.thumbnail!=='null' && item.thumbnail!=='undefined'){return item.thumbnail.trim();}var ytId=getYoutubeId(item.videoUrl||item.video_url||'');if(ytId){return 'https://img.youtube.com/vi/'+ytId+'/hqdefault.jpg';}var m=(item.videoUrl||'').match(/instagram\.com\/(?:p|reel|reels|tv)\/([^\/\?]+)/);if(m){return 'https://www.instagram.com/p/'+m[1]+'/media/?size=m';}return null;}
-async function fetchLiveAPI(){var sk=document.getElementById('assetsSkeleton');var grid=document.getElementById('assetsGrid');if(sk) sk.style.display='grid';if(grid) grid.style.display='none';var rb=document.getElementById('refreshBtn');if(rb) rb.textContent='Loading...';try{var res=await fetch(API_URL);if(!res.ok) throw new Error('HTTP '+res.status+' - Make sheet public: Anyone with link as Viewer');var data=await res.json();if(!Array.isArray(data)) throw new Error('Invalid data - Check sheet tab name is Asset');allAssets=data.map(function(it,i){var buy=(it.buyUrl||it.buy||it.payment||it.paymentUrl||it.buyLink||it.paymentLink||it['buy url']||it['payment url']||'').trim();var price=(it.price||it.amount||it.cost||'').trim();return {id:it.id||i+1,name:(it.name||'Asset '+(i+1)).trim(),type:(it.type||'Other').trim(),category:(it.category||'other').toLowerCase().trim(),desc:(it.desc||'').trim(),icon:(it.icon||'📦').trim(),videoUrl:(it.videoUrl||'').trim(),downloadUrl:(it.downloadUrl||'').trim(),thumbnail:(it.thumbnail||it.thumb||'').trim(),buyUrl:buy,price:price,isPaid:buy.length>0,ytId:getYoutubeId(it.videoUrl||'')};});buildFilters();renderAll();updateCounts();renderRandomHome();showToast('✅','Loaded '+allAssets.length+' assets');}catch(e){showToast('❌','API failed: '+e.message);}finally{if(sk) sk.style.display='none';if(rb) rb.textContent='Refresh';}}
+async function fetchLiveAPI(){var sk=document.getElementById('assetsSkeleton');var grid=document.getElementById('assetsGrid');if(sk) sk.style.display='grid';if(grid) grid.style.display='none';var rb=document.getElementById('refreshBtn');if(rb) rb.textContent='Loading...';try{var res=await fetch(API_URL);if(!res.ok) throw new Error('HTTP '+res.status+' - Make sheet public: Anyone with link as Viewer');var data=await res.json();if(!Array.isArray(data)) throw new Error('Invalid data - Check sheet tab name is Asset');allAssets=data.map(function(it,i){var purchaseLink=(it.buyUrl||it.buy||it.payment||it.paymentUrl||it.buyLink||it.paymentLink||it['buy url']||it['payment url']||'').trim();return {id:it.id||i+1,name:(it.name||'Asset '+(i+1)).trim(),type:(it.type||'Other').trim(),category:(it.category||'other').toLowerCase().trim(),desc:(it.desc||'').trim(),icon:(it.icon||'📦').trim(),videoUrl:(it.videoUrl||'').trim(),downloadUrl:(it.downloadUrl||'').trim(),thumbnail:(it.thumbnail||it.thumb||'').trim(),isFree:purchaseLink.length===0,ytId:getYoutubeId(it.videoUrl||'')};});buildFilters();renderAll();updateCounts();renderRandomHome();showToast('✅','Loaded '+allAssets.length+' assets');}catch(e){showToast('❌','API failed: '+e.message);}finally{if(sk) sk.style.display='none';if(rb) rb.textContent='Refresh';}}
 function getAssetsForPage(k){var q=searchTerms[k].toLowerCase();var base;if(k==='assets') base=allAssets.filter(function(a){var t=a.type.toLowerCase();return !PAGE_TYPE_MAP.alight.includes(t)&&!PAGE_TYPE_MAP.capcut.includes(t)&&!PAGE_TYPE_MAP.tutorials.includes(t);});else base=allAssets.filter(function(a){return PAGE_TYPE_MAP[k].includes(a.type.toLowerCase())});if(filters[k]!=='all') base=base.filter(function(a){return a.category===filters[k]});if(q) base=base.filter(function(a){return a.name.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q)});return base;}
 function buildFilters(){['alight','capcut','tutorials','assets'].forEach(function(page){var assets=page==='assets'? allAssets.filter(function(a){var t=a.type.toLowerCase();return !PAGE_TYPE_MAP.alight.includes(t)&&!PAGE_TYPE_MAP.capcut.includes(t)&&!PAGE_TYPE_MAP.tutorials.includes(t);}): allAssets.filter(function(a){return PAGE_TYPE_MAP[page].includes(a.type.toLowerCase())});var cats=Array.from(new Set(assets.map(function(a){return a.category}).filter(Boolean)));var c=document.getElementById(page+'Filters');if(!c) return;var h='<button class="filter-tab '+(filters[page]==='all'?'active':'')+'" onclick="setFilter(\''+page+'\',\'all\')">All</button>';cats.forEach(function(cat){h+='<button class="filter-tab '+(filters[page]===cat?'active':'')+'" onclick="setFilter(\''+page+'\',\''+cat.replace(/'/g,"\\'")+'\')">'+cat+'</button>';});c.innerHTML=h;});}
 function renderRandomHome(){ playSound('shuffle'); var grid=document.getElementById('randomHomeGrid');if(!grid||allAssets.length===0) return;var shuffled=allAssets.slice().sort(function(){return 0.5-Math.random()});var picks=shuffled.slice(0,5);var html='';for(var i=0;i<picks.length;i++){var item=picks[i];var ytIdForCard=getYoutubeId(item.videoUrl||''); var thumb=getThumbnail(item);var thumbHtml=thumb? '<img src="'+thumb+'" alt="'+item.name+'" loading="lazy" data-ytid="'+(ytIdForCard||'')+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:36px;">'+item.icon+'</div><div class="asset-card-thumb-overlay"><div class="asset-card-play">▶</div></div>' : item.icon;html+='<div class="asset-card glass" onclick="openModal('+item.id+')"><div class="asset-card-thumb">'+thumbHtml+'</div><div class="asset-card-body"><span class="asset-card-category">'+item.type+' • '+item.category+'</span><div class="asset-card-title">'+item.name+'</div><p class="asset-card-desc">'+(item.desc||'No description')+'</p><div class="asset-card-footer"><span style="opacity:0.6">Watch & Download</span></div></div></div>';}grid.innerHTML=html;}
-function renderGrid(gid,eid,items){var grid=document.getElementById(gid);var empty=document.getElementById(eid);if(!grid) return;if(items.length===0){grid.style.display='none';if(empty) empty.style.display='block';return;}if(empty) empty.style.display='none';grid.style.display='grid';var html='';for(var i=0;i<items.length;i++){var item=items[i];var ytIdForCard=getYoutubeId(item.videoUrl||''); var thumb=getThumbnail(item);var isPaid=item.isPaid;var purchased=isPaid ? isPurchased(item.id) : true;var thumbHtml=thumb? '<img src="'+thumb+'" alt="'+item.name+'" loading="lazy" data-ytid="'+(ytIdForCard||'')+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:36px;">'+item.icon+'</div><div class="asset-card-thumb-overlay"><div class="asset-card-play">▶</div>'+(isPaid && !purchased ? '<div style="position:absolute;top:10px;right:10px;background:#ff3b30;color:#fff;padding:4px 10px;border-radius:9999px;font-size:11px;font-weight:800">🔒 PAID</div>' : '')+'</div>' : item.icon;var priceBadge = isPaid ? '<span style="background:linear-gradient(135deg,#FFD700,#FFA500);color:#000;padding:3px 8px;border-radius:9999px;font-size:10px;font-weight:800;margin-left:6px">₹'+(item.price||'PAID')+'</span>' : '';var footerContent = '';if(isPaid){ if(purchased){ footerContent='<span style="color:#22c55e;font-size:12px">✅ Purchased</span><a class="buy-btn" href="'+item.downloadUrl+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="background:#22c55e;color:#fff">⬇️ Download</a>'; } else { footerContent='<span style="color:#ff3b30;font-size:11px;font-weight:700">🔒 Locked</span><button class="buy-btn paid-buy" onclick="handleBuyClick('+item.id+', event)">🛒 Buy ₹'+(item.price||'')+'</button>'; } } else { footerContent='<span style="opacity:0.6">Watch & Download</span>'; }html+='<div class="asset-card glass '+(isPaid && !purchased ? 'paid-locked' : '')+'" onclick="openModal('+item.id+')"><div class="asset-card-thumb">'+thumbHtml+'</div><div class="asset-card-body"><span class="asset-card-category">'+item.type+' • '+item.category+priceBadge+'</span><div class="asset-card-title">'+item.name+'</div><p class="asset-card-desc">'+(item.desc||'No description')+'</p><div class="asset-card-footer" style="display:flex;justify-content:space-between;align-items:center">'+footerContent+'</div></div></div>';}grid.innerHTML=html;}
+function renderGrid(gid,eid,items){
+  var grid=document.getElementById(gid);
+  var empty=document.getElementById(eid);
+  if(!grid) return;
+  if(items.length===0){grid.style.display='none';if(empty) empty.style.display='block';return;}
+  if(empty) empty.style.display='none';
+  grid.style.display='grid';
+  var html='';
+  for(var i=0;i<items.length;i++){
+    var item=items[i];
+    var ytIdForCard=getYoutubeId(item.videoUrl||'');
+    var thumb=getThumbnail(item);
+    var thumbHtml=thumb
+      ? '<img src="'+thumb+'" alt="'+item.name+'" loading="lazy" data-ytid="'+(ytIdForCard||'')+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:36px;">'+item.icon+'</div><div class="asset-card-thumb-overlay"><div class="asset-card-play">▶</div></div>'
+      : item.icon;
+    var footerContent=item.isFree
+      ? (item.downloadUrl ? '<a class="buy-btn" href="'+item.downloadUrl+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">⬇️ Download</a>' : '<span style="opacity:0.6">No download link</span>')
+      : '<span style="opacity:0.6;font-size:12px">Preview only</span>';
+    html+='<div class="asset-card glass" onclick="openModal('+item.id+')"><div class="asset-card-thumb">'+thumbHtml+'</div><div class="asset-card-body"><span class="asset-card-category">'+item.type+' • '+item.category+'</span><div class="asset-card-title">'+item.name+'</div><p class="asset-card-desc">'+(item.desc||'No description')+'</p><div class="asset-card-footer" style="display:flex;justify-content:space-between;align-items:center">'+footerContent+'</div></div></div>';
+  }
+  grid.innerHTML=html;
+}
 function renderAll(){renderGrid('alightGrid','alightEmpty',getAssetsForPage('alight'));renderGrid('capcutGrid','capcutEmpty',getAssetsForPage('capcut'));renderGrid('tutorialsGrid','tutorialsEmpty',getAssetsForPage('tutorials'));renderGrid('assetsGrid','assetsEmpty',getAssetsForPage('assets'));}
 function filterAndRender(k){var i=document.getElementById(k+'Search');searchTerms[k]=i?i.value:'';renderAll();}
 function setFilter(k,c){ playSound('click'); filters[k]=c;buildFilters();renderAll();}
 function refreshData(){ playSound('click'); fetchLiveAPI();}
 function updateCounts(){var a=allAssets.filter(function(x){return PAGE_TYPE_MAP.alight.includes(x.type.toLowerCase())}).length;var b=allAssets.filter(function(x){return PAGE_TYPE_MAP.capcut.includes(x.type.toLowerCase())}).length;var c=allAssets.filter(function(x){return PAGE_TYPE_MAP.tutorials.includes(x.type.toLowerCase())}).length;var el1=document.getElementById('count-alight');if(el1) el1.textContent=a+' Presets';var el2=document.getElementById('count-capcut');if(el2) el2.textContent=b+' Templates';var el3=document.getElementById('count-tutorials');if(el3) el3.textContent=c+' Guides';var el4=document.getElementById('count-assets');if(el4) el4.textContent=(allAssets.length-a-b-c)+' Resources';var s1=document.getElementById('statTotalAssets');if(s1) s1.textContent=allAssets.length;var s2=document.getElementById('statTotalAssets2');if(s2) s2.textContent=allAssets.filter(function(x){return x.ytId}).length;}
-function openModal(id){ playSound('open'); var item=allAssets.find(function(a){return a.id==id});if(!item) return; var isPaid=item.isPaid; var purchased=isPaid ? isPurchased(item.id) : true; var embed='';
+function openModal(id){
+  playSound('open');
+  var item=allAssets.find(function(a){return a.id==id});
+  if(!item) return;
+  var embed='';
   if(item.videoUrl){
-    var embedUrl = getEmbedUrl(item.videoUrl);
-    embed = '<iframe src="'+embedUrl+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
-    // Fallback button for Instagram/TikTok that blocks iframe
+    var embedUrl=getEmbedUrl(item.videoUrl);
+    embed='<iframe src="'+embedUrl+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
     if(item.videoUrl.includes('instagram.com') || item.videoUrl.includes('tiktok.com') || item.videoUrl.includes('pinterest.com') || item.videoUrl.includes('pin.it')){
-      embed += '<div style="text-align:center;padding:10px;"><a href="'+item.videoUrl+'" target="_blank" style="color:#fff;background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:9999px;font-size:12px;text-decoration:none;">📱 Open in App if not loading</a></div>';
+      embed+='<div style="text-align:center;padding:10px;"><a href="'+item.videoUrl+'" target="_blank" rel="noopener" style="color:#fff;background:rgba(255,255,255,0.15);padding:8px 16px;border-radius:9999px;font-size:12px;text-decoration:none;">📱 Open in App if not loading</a></div>';
     }
-  } var dl=''; if(isPaid){ if(purchased){ dl='<a class="modal-download-btn" href="'+item.downloadUrl+'" target="_blank" style="background:#22c55e">✅ Download Now</a>'; } else { dl='<button class="modal-download-btn modal-download-locked">🔒 Buy First</button>'; } } else { dl=item.downloadUrl ? '<a class="modal-download-btn" href="'+item.downloadUrl+'" target="_blank">Download Now</a>' : '<button class="modal-download-btn">No Link</button>'; } var buy=isPaid && !purchased ? '<button class="modal-buy-btn" onclick="handleBuyClick('+item.id+')">🛒 Buy ₹'+(item.price||'')+'</button><button class="modal-secondary-btn" onclick="verifyAndUnlock('+item.id+')">I Paid</button>' : ''; document.getElementById('modalVideoInner').innerHTML=embed; document.getElementById('modalBody').innerHTML='<h3 class="modal-title">'+item.icon+' '+item.name+'</h3><p class="modal-category">'+item.type+'</p><p class="modal-desc">'+(item.desc||'')+'</p><div class="modal-actions">'+dl+buy+'<button class="modal-secondary-btn" onclick="closeModal()">Close</button></div>'; modalOverlay.classList.add('active'); document.body.style.overflow='hidden'; }
+  }
+  var dl=item.isFree
+    ? (item.downloadUrl ? '<a class="modal-download-btn" href="'+item.downloadUrl+'" target="_blank" rel="noopener">Download Now</a>' : '<button class="modal-download-btn" disabled>No Link</button>')
+    : '<button class="modal-download-btn" disabled>Preview only</button>';
+  document.getElementById('modalVideoInner').innerHTML=embed;
+  document.getElementById('modalBody').innerHTML='<h3 class="modal-title">'+item.icon+' '+item.name+'</h3><p class="modal-category">'+item.type+'</p><p class="modal-desc">'+(item.desc||'')+'</p><div class="modal-actions">'+dl+'<button class="modal-secondary-btn" onclick="closeModal()">Close</button></div>';
+  modalOverlay.classList.add('active');
+  document.body.style.overflow='hidden';
+}
 function closeModal(){ playSound('close'); modalOverlay.classList.remove('active');document.body.style.overflow='';setTimeout(function(){document.getElementById('modalVideoInner').innerHTML=''},300);}
 function showToast(icon,msg){ if(icon==='✅') playSound('success'); else if(icon!=='❌') playSound('click'); var t=document.createElement('div');t.className='toast';t.innerHTML='<span>'+icon+'</span> '+msg;toastContainer.appendChild(t);requestAnimationFrame(function(){t.classList.add('show')});setTimeout(function(){t.classList.remove('show');setTimeout(function(){t.remove()},300)},3000);}
 function hideAppLoader(){
