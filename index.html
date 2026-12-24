@@ -2043,7 +2043,7 @@ function renderGrid(gid,eid,items){
       ? '<img src="'+thumb+'" alt="'+item.name+'" loading="lazy" data-ytid="'+(ytIdForCard||'')+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:36px;">'+item.icon+'</div><div class="asset-card-thumb-overlay"><div class="asset-card-play">▶</div></div>'
       : item.icon;
     var footerContent=item.isFree
-      ? (item.downloadUrl ? '<a class="buy-btn" href="'+item.downloadUrl+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">⬇️ Download</a>' : '<span style="opacity:0.6">No download link</span>')
+      ? (item.downloadUrl ? '<a href="'+item.downloadUrl+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="padding:6px 14px;border-radius:9999px;background:#fff;color:#000;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px">⬇️ Download</a>' : '<span style="opacity:0.6">No download link</span>')
       : '<span style="opacity:0.6;font-size:12px">Preview only</span>';
     html+='<div class="asset-card glass" onclick="openModal('+item.id+')"><div class="asset-card-thumb">'+thumbHtml+'</div><div class="asset-card-body"><span class="asset-card-category">'+item.type+' • '+item.category+'</span><div class="asset-card-title">'+item.name+'</div><p class="asset-card-desc">'+(item.desc||'No description')+'</p><div class="asset-card-footer" style="display:flex;justify-content:space-between;align-items:center">'+footerContent+'</div></div></div>';
   }
