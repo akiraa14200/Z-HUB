@@ -2075,20 +2075,28 @@ function normalizeAssetRecords(data){
   var normalized=[];
   data.forEach(function(it,index){
     if(!it || typeof it!=='object' || Array.isArray(it)) return;
-    var name=String(it.name||'').trim();
-    var type=String(it.type||'Other').trim();
-    var videoUrl=safeAssetUrl(it.videoUrl||it.video_url||'');
-    var downloadUrl=safeAssetUrl(it.downloadUrl||it.download_url||'');
-    var thumbnail=safeAssetUrl(it.thumbnail||it.thumb||'');
-    var purchaseLink=String(it.buyUrl||it.buy||it.payment||it.paymentUrl||it.buyLink||it.paymentLink||it['buy url']||it['payment url']||'').trim();
+    // OpenSheet uses the sheet's exact header casing (e.g. Name/Type).
+    // Normalize header names so capitalization and spaces do not break rows.
+    var row={};
+    Object.keys(it).forEach(function(key){
+      var normalizedKey=String(key).trim().toLowerCase().replace(/[\\s_-]+/g,'');
+      row[normalizedKey]=it[key];
+    });
+    function cell(){for(var i=0;i<arguments.length;i++){var key=String(arguments[i]).toLowerCase().replace(/[\\s_-]+/g,'');if(row[key]!==undefined&&row[key]!==null&&String(row[key]).trim()!=='')return row[key];}return '';}
+    var name=String(cell('name','title')).trim();
+    var type=String(cell('type','asset type')).trim()||'Other';
+    var videoUrl=safeAssetUrl(cell('videoUrl','video_url','video'));
+    var downloadUrl=safeAssetUrl(cell('downloadUrl','download_url','download'));
+    var thumbnail=safeAssetUrl(cell('thumbnail','thumb','image'));
+    var purchaseLink=String(cell('buyUrl','buy','payment','paymentUrl','buyLink','paymentLink','buy url','payment url')).trim();
     if(!name && !videoUrl && !downloadUrl && !thumbnail) return;
     normalized.push({
-      id:index+1,
+      id:Number(cell('id'))||index+1,
       name:(name||'Asset '+(index+1)).slice(0,180),
       type:type.slice(0,80),
-      category:String(it.category||'other').trim().toLowerCase().slice(0,80)||'other',
-      desc:String(it.desc||'').trim().slice(0,1200),
-      icon:String(it.icon||'📦').trim().slice(0,16)||'📦',
+      category:String(cell('category')||'other').trim().toLowerCase().slice(0,80)||'other',
+      desc:String(cell('desc','description')||'').trim().slice(0,1200),
+      icon:String(cell('icon','emoji')||'📦').trim().slice(0,16)||'📦',
       videoUrl:videoUrl,
       downloadUrl:downloadUrl,
       thumbnail:thumbnail,
